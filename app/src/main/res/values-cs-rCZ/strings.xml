@@ -347,6 +347,7 @@
     <string name="confirm_delete_location">Odstranit místo</string>
     <string name="alert_delete_location_secondary">Opravdu chcete odstranit toto místo?</string>
     <string name="weather_alerts">Výstrahy</string>
+    <string name="forecast_notifications">Oznámení o předpovědi</string>
     <string name="dew_point_scale_dry_comfortable">Sucho a příjemně</string>
     <string name="dew_point_scale_comfortable">Komfortní</string>
     <string name="dew_point_scale_sticky">Vlhko</string>
@@ -374,6 +375,7 @@
     <string name="country_russia">Rusko</string>
     <string name="country_spain">Španělsko</string>
     <string name="country_taiwan">Tchaj-wan</string>
+    <string name="country_ukraine">Ukrajina</string>
     <string name="country_brazil">Brazílie</string>
     <string name="settings_date_format">Formát dat</string>
     <string name="widget_settings_display_hourly_secondary">Zobrazuje hodinovou předpověď namísto denní</string>
@@ -446,5 +448,9 @@
     <string name="setting_next_day_forecast_notification_set_time">Nastavit čas k zobrazení oznámení o předpovědi na zítřejší den</string>
     <string name="label_disabled">Zakázáno</string>
     <string name="weather_refresh_delay_fixed">Počkejte prosím 15 minut před opětovným obnovením</string>
+    <string name="country_turkey">Turecko</string>
+    <string name="country_belgium">Belgie</string>
+    <string name="notifications_setting_alert_notifications">Upozornění na výstrahy</string>
+    <string name="notifications_setting_alert_notifications_secondary">Zobrazit upozornění na výstrahy počasí, pokud jsou k dispozici</string>
 </resources>
 <!--<string name=""></string>-->

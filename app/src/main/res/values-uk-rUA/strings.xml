@@ -347,6 +347,7 @@
     <string name="confirm_delete_location">Видалити місце</string>
     <string name="alert_delete_location_secondary">Ви впевнені, що хочете видалити це місце?</string>
     <string name="weather_alerts">Сповіщення</string>
+    <string name="forecast_notifications">Сповіщення прогнозу погоди</string>
     <string name="dew_point_scale_dry_comfortable">Сухо і комфортно</string>
     <string name="dew_point_scale_comfortable">Комфортно</string>
     <string name="dew_point_scale_sticky">Волого</string>
@@ -374,6 +375,7 @@
     <string name="country_russia">Росія</string>
     <string name="country_spain">Іспанія</string>
     <string name="country_taiwan">Тайвань</string>
+    <string name="country_ukraine">Україна</string>
     <string name="country_brazil">Бразилія</string>
     <string name="settings_date_format">Формат дати</string>
     <string name="widget_settings_display_hourly_secondary">Показує погодинний прогноз замість щоденного</string>
@@ -445,6 +447,10 @@
     <string name="setting_next_day_forecast_notification">Сповіщення з прогнозом на наступний день</string>
     <string name="setting_next_day_forecast_notification_set_time">Виберіть час для сповіщення з прогнозом на наступний день</string>
     <string name="label_disabled">Вимкнено</string>
-    <string name="weather_refresh_delay_fixed">Please wait 15 minutes before refreshing</string>
+    <string name="weather_refresh_delay_fixed">Будь ласка, зачекайте 15 хвилин перед оновленням</string>
+    <string name="country_turkey">Туреччина</string>
+    <string name="country_belgium">Бельгія</string>
+    <string name="notifications_setting_alert_notifications">Попередження</string>
+    <string name="notifications_setting_alert_notifications_secondary">Сповіщати про погодні попередження за наявності</string>
 </resources>
 <!--<string name=""></string>-->

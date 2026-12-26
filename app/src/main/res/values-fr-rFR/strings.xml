@@ -43,7 +43,7 @@
     <string name="weather_no_data">Aucune donnée météo disponible</string>
     <string name="weather_clear_sky">Ciel dégagé</string>
     <string name="weather_overcast">Ciel couvert</string>
-    <string name="weather_partly_cloudy">Ciel partiellement nuageux</string>
+    <string name="weather_partly_cloudy">Partiellement nuageux</string>
     <string name="weather_heavy_rain">Forte pluie</string>
     <string name="weather_light_rain">Pluie légère</string>
     <string name="weather_light_snow">Neige légère</string>
@@ -341,6 +341,7 @@
     <string name="confirm_delete_location">Supprimer l\'emplacement</string>
     <string name="alert_delete_location_secondary">Voulez-vous vraiment supprimer cet emplacement ?</string>
     <string name="weather_alerts">Alertes</string>
+    <string name="forecast_notifications">Notifications de prévisions</string>
     <string name="dew_point_scale_dry_comfortable">Agréable et sec</string>
     <string name="dew_point_scale_comfortable">Agréable</string>
     <string name="dew_point_scale_sticky">Moite</string>
@@ -368,6 +369,7 @@
     <string name="country_russia">Russie</string>
     <string name="country_spain">Espagne</string>
     <string name="country_taiwan">Taiwan</string>
+    <string name="country_ukraine">Ukraine</string>
     <string name="country_brazil">Brésil</string>
     <string name="settings_date_format">Format de la date</string>
     <string name="widget_settings_display_hourly_secondary">Affiche les prévisions par heure plutôt que par jour</string>
@@ -440,5 +442,9 @@
     <string name="setting_next_day_forecast_notification_set_time">Définir l\'heure de la notification des prévisions du lendemain</string>
     <string name="label_disabled">Désactivé</string>
     <string name="weather_refresh_delay_fixed">Patientez 15 minutes avant de rafraîchir</string>
+    <string name="country_turkey">Turquie</string>
+    <string name="country_belgium">Belgique</string>
+    <string name="notifications_setting_alert_notifications">Notifications d\'alertes</string>
+    <string name="notifications_setting_alert_notifications_secondary">Afficher des notifications pour les alertes météo si disponibles</string>
 </resources>
 <!--<string name=""></string>-->

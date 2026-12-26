@@ -129,8 +129,8 @@ class WeatherContextRepository @Inject constructor(
         return dao.getDefaultLocation().map { it?.toDomain() }
     }
 
-    suspend fun getWeatherForLocation(locationId: String): Weather {
-        return dao.getWeatherForLocation(locationId).toDomain()!!
+    suspend fun getWeatherForLocation(locationId: String): Weather? {
+        return dao.getWeatherForLocation(locationId)?.toDomain()
     }
 
     suspend fun getAirQualityForLocation(locationId: String): AirQuality? {
@@ -155,15 +155,17 @@ class WeatherContextRepository @Inject constructor(
         }
 
 
-        val location = suspendCancellableCoroutine { cont ->
-            getDeviceLocation.getDeviceLocation(
-                context,
-                onTimeout = {
-                    callback.onTimeout(cont)
-                }) { result ->
-                callback.onSuccess(cont, result)
+        val location =
+            suspendCancellableCoroutine { cont ->
+                getDeviceLocation.getDeviceLocation(
+                    context,
+                    onTimeout = {
+                        callback.onTimeout(cont)
+                    }
+                ) { result ->
+                    callback.onSuccess(cont, result)
+                }
             }
-        }
 
 
         val newLat = location.latitude ?: return false

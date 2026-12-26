@@ -38,15 +38,15 @@ class CacheResolverForAirQuality @Inject constructor(
         val cache = dao.getAirQualityForLocation(location.id)
         val shouldReturnCache = shouldReturnAirQualityCache(cache, isManualRefresh, isForceRefresh)
 
-        val locationRequiresApiKey = location.source.requiresUserApiKey
+        val locationRequiresApiKey = location.airQualitySource.requiresUserApiKey
 
         val apiKey = if (locationRequiresApiKey)
-            apiKeysDao.getApiKeyForSource(location.source) else null
+            apiKeysDao.getApiKeyForSource(location.airQualitySource) else null
 
         val domain = cache.toDomain()
 
         if (locationRequiresApiKey && apiKey?.apiKey.isNullOrBlank()) {
-            AirQualityCacheModel(
+            return AirQualityCacheModel(
                 cachedAirQuality = domain,
                 type = AirQualityCacheModelResultType.NO_API_KEY_ERROR,
                 apiKey = apiKey?.apiKey

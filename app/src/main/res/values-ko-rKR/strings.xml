@@ -338,6 +338,7 @@
     <string name="confirm_delete_location">위치 삭제</string>
     <string name="alert_delete_location_secondary">이 위치를 삭제하시겠습니까?</string>
     <string name="weather_alerts">경고</string>
+    <string name="forecast_notifications">예보 알림</string>
     <string name="dew_point_scale_dry_comfortable">건조하고 쾌적함</string>
     <string name="dew_point_scale_comfortable">쾌적함</string>
     <string name="dew_point_scale_sticky">끈적함</string>
@@ -365,6 +366,7 @@
     <string name="country_russia">러시아</string>
     <string name="country_spain">스페인</string>
     <string name="country_taiwan">대만</string>
+    <string name="country_ukraine">우크라이나</string>
     <string name="country_brazil">브라질</string>
     <string name="settings_date_format">날짜 형식</string>
     <string name="widget_settings_display_hourly_secondary">일별 예보 대신 시간별 예보를 표시합니다</string>
@@ -437,5 +439,9 @@
     <string name="setting_next_day_forecast_notification_set_time">내일 날씨 예보 알림 시간 설정</string>
     <string name="label_disabled">비활성화됨</string>
     <string name="weather_refresh_delay_fixed">새로고침하기 전에 15분 기다려 주십시오</string>
+    <string name="country_turkey">튀르키예</string>
+    <string name="country_belgium">벨기에</string>
+    <string name="notifications_setting_alert_notifications">경보 알림</string>
+    <string name="notifications_setting_alert_notifications_secondary">가능한 경우 기상 경보를 알림으로 표시합니다</string>
 </resources>
 <!--<string name=""></string>-->

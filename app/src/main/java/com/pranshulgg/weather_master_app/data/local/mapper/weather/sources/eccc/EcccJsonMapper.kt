@@ -13,19 +13,25 @@ import com.pranshulgg.weather_master_app.core.model.weather.PressureUnit
 import com.pranshulgg.weather_master_app.core.model.weather.WindSpeedUnit
 import com.pranshulgg.weather_master_app.core.model.weather.wind.WindDirection
 import com.pranshulgg.weather_master_app.core.network.sources.weather.eccc.EcccConditionMap
+import com.pranshulgg.weather_master_app.core.network.sources.weather.eccc.json.EcccDailyWeatherItemJson
 import com.pranshulgg.weather_master_app.core.network.sources.weather.eccc.json.EcccHourlyWeatherItemJson
 import com.pranshulgg.weather_master_app.core.network.sources.weather.eccc.json.EcccWeatherJson
 import com.pranshulgg.weather_master_app.core.utils.extensions.DateTimeExtensions.iso8601TimestampToMilliseconds
+import com.pranshulgg.weather_master_app.core.utils.extensions.DateTimeExtensions.normalizeToDay
 import com.pranshulgg.weather_master_app.core.utils.extensions.DateTimeExtensions.secondsToMilliseconds
+import com.pranshulgg.weather_master_app.core.utils.formatters.getCurrentTimeFor
 import com.pranshulgg.weather_master_app.core.utils.formatters.safeZoneId
 import com.pranshulgg.weather_master_app.core.utils.formatters.toSafeDouble
 import com.pranshulgg.weather_master_app.core.utils.weather.astronomy.getMoonTimings
 import com.pranshulgg.weather_master_app.core.utils.weather.astronomy.getSunTimings
 import com.pranshulgg.weather_master_app.core.utils.weather.calculations.computeApparentTemperature
 import java.time.LocalDate
+import java.time.MonthDay
 import java.time.Year
 import java.time.format.DateTimeFormatter
+import java.time.temporal.ChronoUnit
 import java.util.Locale
+import kotlin.math.abs
 import kotlin.math.roundToInt
 
 
@@ -34,26 +40,52 @@ fun EcccWeatherJson.toDomain(location: Location): Weather {
     val hourly = this.hourlyFcst.hourly
 
 
-    val dailyNight =
-        this.dailyFcst.daily.filter { it.periodLabel == "Night" || it.periodLabel == "Tonight" }
+    val isNight = { item: EcccDailyWeatherItemJson ->
+        item.periodLabel == "Night" || item.periodLabel == "Tonight"
+    }
 
-    val daily =
-        this.dailyFcst.daily.filter { it.periodLabel != "Night" && it.periodLabel != "Tonight" }
-            .take(dailyNight.size)
+
+    val today = getCurrentTimeFor(location.timezone).normalizeToDay(location.timezone)
+
+
+    val daily = this.dailyFcst.daily
+        .mapNotNull { item ->
+            runCatching { dateToMillis(item.date, location.timezone) }.getOrNull()
+                ?.let { it to item }
+        }
+        .groupBy({ it.first }, { it.second })
+        .mapNotNull { (time, items) ->
+            val night = items.lastOrNull(isNight) ?: return@mapNotNull null
+            val day = items.firstOrNull { !isNight(it) }
+
+            if (day == null && time != today) null else Triple(time, day, night)
+        }
+
+    val todayHigh by lazy {
+        val isToday = { millis: Long -> millis.normalizeToDay(location.timezone) == today }
+
+        listOf(
+            this.pastHourly?.hours.orEmpty().filterNotNull()
+                .filter { item ->
+                    item.timeStamp?.let { runCatching { isToday(it.iso8601TimestampToMilliseconds()) }.getOrNull() } == true
+                }
+                .mapNotNull { it.temperature.toSafeDouble() },
+            hourly
+                .filter { isToday(it.epochTime.secondsToMilliseconds()) }
+                .mapNotNull { it.temperature.metric?.toSafeDouble() },
+            listOfNotNull(current.temperature.metric?.toSafeDouble())
+        ).flatten().maxOrNull()
+    }
 
     val sunTimings = getSunTimings(
-        daily.map {
-            dateToMillis(it.date, location.timezone)
-        },
+        daily.map { it.first },
         location.timezone,
         location.latitude,
         location.longitude
     )
 
     val moonTimings = getMoonTimings(
-        daily.map {
-            dateToMillis(it.date, location.timezone)
-        },
+        daily.map { it.first },
         location.timezone,
         location.latitude,
         location.longitude
@@ -106,23 +138,22 @@ fun EcccWeatherJson.toDomain(location: Location): Weather {
                 precipitationProbability = it.precipProbability?.toIntOrNull()
             )
         },
-        daily = daily.mapIndexed { index, it ->
+        daily = daily.mapIndexed { index, (time, day, night) ->
 
-
-            val time = dateToMillis(it.date, location.timezone)
+            val period = day ?: night
 
 
             WeatherDaily(
-                temperatureMin = dailyNight[index].temperature.metric?.toSafeDouble(),
-                temperatureMax = it.temperature.metric?.toSafeDouble(),
+                temperatureMin = night.temperature.metric?.toSafeDouble(),
+                temperatureMax = if (day != null) day.temperature.metric?.toSafeDouble() else todayHigh,
                 windSpeed = null,
                 windDirection = null,
                 rainSum = 0.0,
                 snowfallSum = null,
                 uvIndexMax = null,
-                weatherCondition = EcccConditionMap.getCondition(it.iconCode),
+                weatherCondition = EcccConditionMap.getCondition(period.iconCode),
                 time = time,
-                precipitationProbabilityMax = it.precipProbability?.toSafeDouble()?.roundToInt()
+                precipitationProbabilityMax = period.precipProbability?.toSafeDouble()?.roundToInt()
                     ?: getMaxPrecipitationProbability(hourly, time),
                 sunrise = sunTimings[index].sunrise,
                 sunset = sunTimings[index].sunset,
@@ -140,17 +171,23 @@ fun EcccWeatherJson.toDomain(location: Location): Weather {
     )
 }
 
+/**
+ * ECCC dates have no year (e.g. "Fri, 1 Jan"), so use the year that puts the date closest to today.
+ * The weekday is ignored
+ * From https://github.com/PranshulGG/WeatherMaster/pull/1202 by https://github.com/GaijinSystems
+ */
 private fun dateToMillis(dateStr: String, zoneId: String): Long {
 
-    val formatted = dateStr.replace(Regex(" (\\d) ")) { " 0${it.groupValues[1]} " }
+    val zone = safeZoneId(zoneId)
+    val formatter = DateTimeFormatter.ofPattern("d MMM", Locale.ENGLISH)
+    val today = LocalDate.now(zone)
 
-    val dateWithYear = "$formatted ${Year.now().value}"
+    val monthDay = MonthDay.parse(dateStr.substringAfter(",").trim(), formatter)
 
-    val formatter = DateTimeFormatter.ofPattern("EEE, dd MMM yyyy", Locale.ENGLISH)
-
-    val localDate = LocalDate.parse(dateWithYear, formatter)
-
-    return localDate.atStartOfDay(safeZoneId(zoneId)).toInstant().toEpochMilli()
+    return (-1..1).map {
+        monthDay.atYear(today.year + it)
+    }.minBy { abs(ChronoUnit.DAYS.between(today, it)) }.atStartOfDay(zone).toInstant()
+        .toEpochMilli()
 }
 
 private fun getMaxPrecipitationProbability(

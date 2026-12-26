@@ -341,6 +341,7 @@
     <string name="confirm_delete_location">Excluir Local</string>
     <string name="alert_delete_location_secondary">Tem certeza que deseja excluir este local?</string>
     <string name="weather_alerts">Alertas</string>
+    <string name="forecast_notifications">Notificações de previsão</string>
     <string name="dew_point_scale_dry_comfortable">Seco e confortável</string>
     <string name="dew_point_scale_comfortable">Confortável</string>
     <string name="dew_point_scale_sticky">Pegajoso</string>
@@ -368,6 +369,7 @@
     <string name="country_russia">Rússia</string>
     <string name="country_spain">Espanha</string>
     <string name="country_taiwan">Taiwan</string>
+    <string name="country_ukraine">Ucrânia</string>
     <string name="country_brazil">Brasil</string>
     <string name="settings_date_format">Formato de data</string>
     <string name="widget_settings_display_hourly_secondary">Exibe a previsão por hora em vez da previsão diária</string>
@@ -440,5 +442,9 @@
     <string name="setting_next_day_forecast_notification_set_time">Definir horário para a notificação da previsão do tempo de amanhã</string>
     <string name="label_disabled">Desabilitado</string>
     <string name="weather_refresh_delay_fixed">Por favor, aguarde 15 minutos antes de recarregar</string>
+    <string name="country_turkey">Turquía</string>
+    <string name="country_belgium">Bélgica</string>
+    <string name="notifications_setting_alert_notifications">Notificações de alerta</string>
+    <string name="notifications_setting_alert_notifications_secondary">Exibir notificações de alertas meteorológicos quando disponíveis</string>
 </resources>
 <!--<string name=""></string>-->

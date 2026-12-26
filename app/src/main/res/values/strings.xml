@@ -416,6 +416,7 @@
 
 
     <string name="weather_alerts">Alerts</string>
+    <string name="forecast_notifications">Forecast notifications</string>
 
     <string name="dew_point_scale_dry_comfortable">Dry and comfortable</string>
     <string name="dew_point_scale_comfortable">Comfortable</string>
@@ -447,6 +448,7 @@
     <string name="country_russia">Russia</string>
     <string name="country_spain">Spain</string>
     <string name="country_taiwan">Taiwan</string>
+    <string name="country_ukraine">Ukraine</string>
     <string name="country_brazil">Brazil</string>
 
     <string name="settings_date_format">Date format</string>
@@ -550,6 +552,17 @@
 
     <string name="weather_refresh_delay_fixed">Please wait 15 minutes before refreshing</string>
 
+    <string name="country_turkey">Turkey</string>
+    <string name="country_belgium">Belgium</string>
+
+    <string name="date_format_system" translatable="false">System default</string>
+    <string name="date_format_mm_dd" translatable="false">MM/DD (09/10)</string>
+    <string name="date_format_dd_mm" translatable="false">DD.MM (10.09)</string>
+    <string name="date_format_month_day" translatable="false">Month Day (September 10)</string>
+    <string name="date_format_day_month" translatable="false">Day Month (10 September)</string>
+
+    <string name="notifications_setting_alert_notifications">Alert notifications</string>
+    <string name="notifications_setting_alert_notifications_secondary">Show notifications for weather warnings when available</string>
 
 </resources>
 

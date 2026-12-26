@@ -339,6 +339,7 @@
     <string name="confirm_delete_location">刪除位置</string>
     <string name="alert_delete_location_secondary">您確定要刪除此位置嗎？</string>
     <string name="weather_alerts">警報</string>
+    <string name="forecast_notifications">預報通知</string>
     <string name="dew_point_scale_dry_comfortable">乾爽舒適</string>
     <string name="dew_point_scale_comfortable">舒適</string>
     <string name="dew_point_scale_sticky">黏膩</string>
@@ -366,6 +367,7 @@
     <string name="country_russia">俄羅斯</string>
     <string name="country_spain">西班牙</string>
     <string name="country_taiwan">臺灣</string>
+    <string name="country_ukraine">烏克蘭</string>
     <string name="country_brazil">巴西</string>
     <string name="settings_date_format">日期格式</string>
     <string name="widget_settings_display_hourly_secondary">顯示每小時預報（取代每日預報）</string>
@@ -437,6 +439,10 @@
     <string name="setting_next_day_forecast_notification">明日預報通知</string>
     <string name="setting_next_day_forecast_notification_set_time">設定明日預報通知的時間</string>
     <string name="label_disabled">停用</string>
-    <string name="weather_refresh_delay_fixed">Please wait 15 minutes before refreshing</string>
+    <string name="weather_refresh_delay_fixed">請等待15分鐘後再重新整理</string>
+    <string name="country_turkey">土耳其</string>
+    <string name="country_belgium">比利時</string>
+    <string name="notifications_setting_alert_notifications">警報通知</string>
+    <string name="notifications_setting_alert_notifications_secondary">有天氣預警時顯示通知</string>
 </resources>
 <!--<string name=""></string>-->

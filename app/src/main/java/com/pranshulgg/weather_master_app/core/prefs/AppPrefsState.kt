@@ -59,6 +59,15 @@ data class AppPrefsState(
 
     val isTabletLayoutEnabled: Boolean,
     val setTabletLayout: (Boolean) -> Unit,
+
+    val isAlertNotificationEnabled: Boolean,
+    val setAlertNotificationEnabled: (Boolean) -> Unit,
+
+    val dateFormat: String,
+    val setDateFormat: (String) -> Unit,
+
+    val isNewVersionMessageEnabled: Boolean,
+    val setNewVersionMessageEnabled: (Boolean) -> Unit
 )
 
 

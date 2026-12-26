@@ -39,7 +39,7 @@ enum class Source(
         capabilities = setOf(Capability.WEATHER)
     ),
     DWD(
-        displayName = "DWD",
+        displayName = "Bright Sky DWD",
         fullName = "Bright Sky DWD",
         displayLink = "https://brightsky.dev",
         countryNameRes = R.string.country_germany,
@@ -105,6 +105,13 @@ enum class Source(
         displayLink = "https://www.gismeteo.ru/",
         countryNameRes = R.string.country_russia,
         regionalButWorldwideSupport = true,
+        capabilities = setOf(Capability.WEATHER)
+    ),
+    METEOFOR(
+        displayName = "Meteofor",
+        fullName = "Meteofor",
+        displayLink = "https://meteofor.com.ua/",
+        countryNameRes = R.string.country_ukraine,
         capabilities = setOf(Capability.WEATHER)
     ),
     MET_OFFICE(
@@ -196,12 +203,37 @@ enum class Source(
         capabilities = setOf(Capability.WEATHER, Capability.ALERTS)
     ),
 
+    MGM(
+        displayName = "MGM",
+        fullName = "Meteoroloji Genel Müdürlüğü",
+        displayLink = "https://www.mgm.gov.tr/",
+        countryNameRes = R.string.country_turkey,
+        capabilities = setOf(Capability.WEATHER, Capability.ALERTS)
+    ),
+    KMI(
+        displayName = "KMI",
+        fullName = "Royal Meteorological Institute of Belgium",
+        displayLink = "https://www.meteo.be/",
+        countryNameRes = R.string.country_belgium,
+        capabilities = setOf(Capability.WEATHER, Capability.ALERTS)
+    ),
     OPEN_WEATHER(
         displayName = "OpenWeather",
         fullName = "OpenWeather",
+        apiKeyNote = "To use One Call 4.0, append '&one_call_4' to the end of your API key (e.g., your_api_key&one_call_4). This requires an active One Call 4.0 subscription",
         displayLink = "https://openweathermap.org/",
         capabilities = setOf(Capability.WEATHER, Capability.AIR_QUALITY),
         requiresUserApiKey = true
+    ),
+    MOENV(
+        displayName = "MOENV",
+        fullName = "Ministry of Environment",
+        displayLink = "https://data.moenv.gov.tw/en/dataset/detail/aqx_p_432",
+        countryNameRes = R.string.country_taiwan,
+        requiresUserApiKey = true,
+        signupLink = "https://data.moenv.gov.tw/api_term",
+        apiKeyNote = "Check \"Atmosphere\" under Follow dataset categories when signing up",
+        capabilities = setOf(Capability.AIR_QUALITY)
     );
 
     // Sources that provide snow/rain as precipitation
@@ -234,14 +266,17 @@ private val sourcesByCountry = buildMap {
     listOf("IT", "VA").forEach { put(it, listOf(Source.METEO_AM)) }
     put("PT", listOf(Source.IPMA))
     put("RU", listOf(Source.GISMETEO))
+    put("UA", listOf(Source.METEOFOR))
     listOf("GB", "UK").forEach { put(it, listOf(Source.MET_OFFICE)) }
     put("NO", listOf(Source.MET_NORWAY))
     put("FR", listOf(Source.METEO_FRANCE))
     put("ES", listOf(Source.AEMET))
     put("IN", listOf(Source.IMD))
-    put("TW", listOf(Source.CWA))
+    put("TW", listOf(Source.CWA, Source.MOENV))
     put("JP", listOf(Source.JMA))
     put("BR", listOf(Source.INMET))
+    put("TR", listOf(Source.MGM))
+    put("BE", listOf(Source.KMI))
 
 }
 

@@ -347,6 +347,7 @@
     <string name="confirm_delete_location">Pašalinti vietovę</string>
     <string name="alert_delete_location_secondary">Ar tikrai norite pašalinti šią vietovę?</string>
     <string name="weather_alerts">Įspėjimai</string>
+    <string name="forecast_notifications">Prognozės pranešimai</string>
     <string name="dew_point_scale_dry_comfortable">Sausa ir malonu</string>
     <string name="dew_point_scale_comfortable">Malonu</string>
     <string name="dew_point_scale_sticky">Darosi tvanku</string>
@@ -374,6 +375,7 @@
     <string name="country_russia">Rusija</string>
     <string name="country_spain">Ispanija</string>
     <string name="country_taiwan">Taivanas</string>
+    <string name="country_ukraine">Ukraina</string>
     <string name="country_brazil">Brazilija</string>
     <string name="settings_date_format">Datos formatas</string>
     <string name="widget_settings_display_hourly_secondary">Bus rodoma valandinė prognozė vietoj šiandienos prognozės</string>
@@ -446,5 +448,9 @@
     <string name="setting_next_day_forecast_notification_set_time">Nustatykite kitos dienos orų prognozės pranešimo laiką</string>
     <string name="label_disabled">Išjungta</string>
     <string name="weather_refresh_delay_fixed">Palaukite 15 min. prieš atnaujinant dar kartą</string>
+    <string name="country_turkey">Turkija</string>
+    <string name="country_belgium">Belgija</string>
+    <string name="notifications_setting_alert_notifications">Įspėjamieji pranešimai</string>
+    <string name="notifications_setting_alert_notifications_secondary">Pranešti apie oro sąlygų perspėjimus, jei tokių yra</string>
 </resources>
 <!--<string name=""></string>-->

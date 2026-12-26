@@ -347,6 +347,7 @@
     <string name="confirm_delete_location">Удалить локацию</string>
     <string name="alert_delete_location_secondary">Вы уверены, что хотите удалить локацию?</string>
     <string name="weather_alerts">Предупреждения</string>
+    <string name="forecast_notifications">Уведомления о прогнозе</string>
     <string name="dew_point_scale_dry_comfortable">Сухо и комфортно</string>
     <string name="dew_point_scale_comfortable">Комфортно</string>
     <string name="dew_point_scale_sticky">Липко</string>
@@ -374,6 +375,7 @@
     <string name="country_russia">Россия</string>
     <string name="country_spain">Испания</string>
     <string name="country_taiwan">Тайвань</string>
+    <string name="country_ukraine">Украина</string>
     <string name="country_brazil">Бразилия</string>
     <string name="settings_date_format">Формат даты</string>
     <string name="widget_settings_display_hourly_secondary">Отображает почасовой прогноз, а не ежедневный</string>
@@ -446,5 +448,9 @@
     <string name="setting_next_day_forecast_notification_set_time">Установить время получения уведомления о прогнозе погоды на следующий день</string>
     <string name="label_disabled">Отключено</string>
     <string name="weather_refresh_delay_fixed">Пожалуйста, подождите 15 минут перед обновлением</string>
+    <string name="country_turkey">Турция</string>
+    <string name="country_belgium">Бельгия</string>
+    <string name="notifications_setting_alert_notifications">Оповещения</string>
+    <string name="notifications_setting_alert_notifications_secondary">Отображать уведомления о погодных предупреждениях, если они доступны</string>
 </resources>
 <!--<string name=""></string>-->

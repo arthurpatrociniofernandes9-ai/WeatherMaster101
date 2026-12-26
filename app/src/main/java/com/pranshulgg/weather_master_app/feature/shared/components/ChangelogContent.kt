@@ -42,31 +42,22 @@ fun ChangelogContent(hideSheet: () -> Unit) {
             Gap(5.dp)
             ChangelogBox {
                 ChangelogHeader("Fixed")
-                ChangelogText("Fix crashes when location services are turned off")
-                ChangelogText("Fixed wrong moonrise/moonset time #1105")
-                ChangelogText("Fixed scrolling issues #1062")
-                ChangelogText("Fix \"None\" showing as source in the weather sources screen #1109 by @reveler-hub")
-                ChangelogText("Fix unrounded pressure values on hourly detail card by @reveler-hub")
-                ChangelogText("Fixed wrong translation for air quality @reveler-hub #1147")
-                ChangelogText("Fix alerts-only country-recommended sources leaking into weather picker @reveler-hub")
-                ChangelogText("Use real-time instead of outdated saved timestamp #1088")
-                ChangelogText("Fixed app not launching when clicking on the notifications")
-                ChangelogText("Fixed country code error for locations in China")
-                ChangelogText("Fixed Froggy widget cropping issue")
+                ChangelogText("Fix UI softlock from double-tapping the exit/back button #1235 by @reveler-hub")
+                ChangelogText("Switch Pill, Hourly, and UV Index widgets off SizeMode.Exact possible fix for #1217 by @reveler-hub")
+                ChangelogText("Fix scheduled forecast notifications silently failing to post by @reveler-hub")
+                ChangelogText("Fix clipped text in collapsed ongoing weather notification by @reveler-hub")
+                ChangelogText("Re-post ongoing weather notification immediately when dismissed by @reveler-hub")
+                ChangelogText("Fixed crash when no default location is found")
+                ChangelogText("Fixed crashes caused by null weather on the notification screen")
+                ChangelogText("Fix MGM failing for locations without an hourly forecast station #1263 by @reveler-hub")
             }
             ChangelogBox {
                 ChangelogHeader("Improvements")
-                ChangelogText("Add option to disable tablet layout  #1111")
-                ChangelogText("Color adjustments for hourly forecasts")
-                ChangelogText("Widgets and Notifications should work without the internet if cached data is available")
-                ChangelogText("Refactored app architecture")
-                ChangelogText("Updated all translations")
-                ChangelogText("Add support for third-party gadgetbridge receivers by @FlammeGamer")
-                ChangelogText("Remove unused background location permission")
-                ChangelogText("Widget clock or date now opens the calendar/clock app if available")
-                ChangelogText("Add missing comma in \"EEE d MMMM\" by @VadosG")
-                ChangelogText("Use rounded chips in the legend  by @RakshithBhat03")
-                ChangelogText("Option to change font size for Glance widget")
+                ChangelogText("Updated translations")
+                ChangelogText("Split forecast notifications into their own channel #1242 by @reveler-hub")
+                ChangelogText("Predictive back gesture support on android 13–15 by  @reveler-hub")
+                ChangelogText("Alerts are sent only once instead of being duplicated #1215")
+                ChangelogText("Add SET_ALARM permission so widget clock opens Samsung Clock #1266 by @apopovsky")
             }
         }
 
@@ -97,7 +88,7 @@ private fun ChangelogText(text: String) {
             style = MaterialTheme.typography.bodyMedium
         )
         Text(
-            text,
+            text.trim(),
             color = MaterialTheme.colorScheme.onSurface,
             style = MaterialTheme.typography.bodyMedium
         )
@@ -117,7 +108,7 @@ private fun ChangelogSubText(text: String) {
             style = MaterialTheme.typography.bodyMedium
         )
         Text(
-            text,
+            text.trim(),
             color = MaterialTheme.colorScheme.onSurface,
             style = MaterialTheme.typography.bodyMedium
         )

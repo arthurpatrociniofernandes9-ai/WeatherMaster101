@@ -49,7 +49,7 @@ class CacheResolverForAlerts @Inject constructor(
             location.alertsLastFetchedAt
         )
 
-        val locationRequiresApiKey = location.source.requiresUserApiKey
+        val locationRequiresApiKey = location.alertSource.requiresUserApiKey
 
         val apiKey = if (locationRequiresApiKey)
             apiKeysDao.getApiKeyForSource(location.source) else null
@@ -57,7 +57,7 @@ class CacheResolverForAlerts @Inject constructor(
         val domain = cache.mapNotNull { it?.toDomain() }
 
         if (locationRequiresApiKey && apiKey?.apiKey.isNullOrBlank()) {
-            AlertCacheModel(
+            return AlertCacheModel(
                 cachedAlerts = domain,
                 type = AlertCacheModelResultType.NO_API_KEY_ERROR,
                 apiKey = apiKey?.apiKey
